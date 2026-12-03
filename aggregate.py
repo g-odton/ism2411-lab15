@@ -47,10 +47,10 @@ plt.close()
 # the distribution is skewed to the right, with a long tail of high-value orders. the median is lower than the mean, indicating that most orders are smaller than the average. for a business analyst, this suggests that while there are some high-value orders, the majority of orders are relatively small. this insight can inform marketing strategies, pricing models, and inventory management to better cater to the typical customer.
 
 # exercise 4: business question ====================================
-
-# plt.savefig("charts/q4_custom.png", dpi=150)
-# plt.close()
-# print()
+by_region['aov'] = by_region['revenue'] / by_region['order_id']
+plt.pie(by_region['aov'], labels=by_region['aov'], autopct='%1.1f%%', startangle=90, colors=['#fbbf24', '#60a5fa', '#34d399', '#f87171'])
+plt.savefig("charts/q4_custom.png", dpi=150)
+plt.close()
 
 # exercise 5: seaborn version ====================================
 import seaborn as sns
@@ -61,18 +61,13 @@ plt.close()
 # significantly less code required, easier to parse due to back-grid, possibly added info somehow? because the line is much higher than the bars, but maybe sns considers different information too
 
 # exercise 6: multiple aggregations ====================================
+# 'count' counts non-blank values
+by_region = df.groupby('region').agg({'revenue': 'sum', 'order_id': 'count'}).reset_index() # group by region and aggregate revenue and order count
+by_region['aov'] = by_region['revenue'] / by_region['order_id'] # calculate average order value
 
+print(by_region.sort_values('aov', ascending=False)) # print the aggregated dataframe
 
-
-
-
-
-# # 'count' counts non-blank values
-# by_region = df.groupby('region').agg({'revenue': 'sum', 'order_id': 'count'}).reset_index() # group by region and aggregate revenue and order count
-# by_region['aov'] = by_region['revenue'] / by_region['order_id'] # calculate average order value
-
-# print(by_region.sort_values('aov', ascending=False)) # print the aggregated dataframe
-
-# by_region = (df.groupby('region')['revenue'].sum().reset_index()
-#              .sort_values('revenue', ascending=False)) # group by region and sum revenue, then sort by revenue
-# print(by_region)
+by_region = (df.groupby('region')['revenue'].sum().reset_index()
+             .sort_values('revenue', ascending=False)) # group by region and sum revenue, then sort by revenue
+print(by_region)
+# the region with most orders would be the south, and the one with the highest average order value would be the north.
