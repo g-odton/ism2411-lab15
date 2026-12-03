@@ -1,11 +1,11 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-import seaborn as sns
 
 # exercise 1: revenue by region ====================================
 df = pd.read_csv('data/clean_sales.csv', parse_dates=['order_date'])
-region_revenue = df.groupby('region')['revenue'].sum().reset_index() # group by region and sum revenue
-print(region_revenue) 
+by_region = df.groupby("region")["revenue"].sum().reset_index()
+by_region = by_region.sort_values("revenue", ascending=False)
+print(by_region) 
 
 plt.figure(figsize=(10,5))
 plt.bar(by_region['region'], by_region['revenue'], color='#fbbf24') # plot bar chart of revenue by region
@@ -13,7 +13,7 @@ plt.title('Revenue by Region')
 plt.ylabel('Revenue ($)')
 plt.tight_layout()
 plt.savefig('charts/q1_revenue_by_region.png', dpi=150) # DPI is important for publication quality
-plt.show()
+plt.close()
 
 # exercise 2: monthly revenue trend ====================================
 df['month'] = df['order_date'].dt.month # DOES NOT WORK ?
@@ -32,20 +32,17 @@ plt.ylabel('Revenue ($)')
 plt.xticks(range(1, 13))
 plt.tight_layout()
 plt.savefig('charts/q2_monthly_trend.png', dpi=150) # DPI is important for publication quality
-plt.show()
-print()
-print()
+plt.close()
 
-# 'count' counts non-blank values
-by_region = df.groupby('region').agg({'revenue': 'sum', 'order_id': 'count'}).reset_index() # group by region and aggregate revenue and order count
-by_region['aov'] = by_region['revenue'] / by_region['order_id'] # calculate average order value
+# # 'count' counts non-blank values
+# by_region = df.groupby('region').agg({'revenue': 'sum', 'order_id': 'count'}).reset_index() # group by region and aggregate revenue and order count
+# by_region['aov'] = by_region['revenue'] / by_region['order_id'] # calculate average order value
 
-print(by_region.sort_values('aov', ascending=False)) # print the aggregated dataframe
+# print(by_region.sort_values('aov', ascending=False)) # print the aggregated dataframe
 
-by_region = (df.groupby('region')['revenue'].sum().reset_index()
-             .sort_values('revenue', ascending=False)) # group by region and sum revenue, then sort by revenue
-print(by_region)
-
+# by_region = (df.groupby('region')['revenue'].sum().reset_index()
+#              .sort_values('revenue', ascending=False)) # group by region and sum revenue, then sort by revenue
+# print(by_region)
 
 # exercise 3: order size distribution ====================================
 plt.figure(figsize=(8, 5))
@@ -54,10 +51,9 @@ plt.title("Order Size Distribution")
 plt.xlabel("Revenue ($)")
 plt.ylabel("Number of Orders")
 plt.savefig("charts/q3_order_distribution.png", dpi=150)
-plt.show()
 print(f"Median order: ${df['revenue'].median():,.2f}")
 print(f"Mean order:   ${df['revenue'].mean():,.2f}")
-# the distribution is 
+# the distribution is skewed to the right, with a long tail of high-value orders. the median is lower than the mean, indicating that most orders are smaller than the average. for a business analyst, this suggests that while there are some high-value orders, the majority of orders are relatively small. this insight can inform marketing strategies, pricing models, and inventory management to better cater to the typical customer.
 
 # exercise 4: business question ====================================
 
