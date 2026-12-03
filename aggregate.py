@@ -34,16 +34,6 @@ plt.tight_layout()
 plt.savefig('charts/q2_monthly_trend.png', dpi=150) # DPI is important for publication quality
 plt.close()
 
-# # 'count' counts non-blank values
-# by_region = df.groupby('region').agg({'revenue': 'sum', 'order_id': 'count'}).reset_index() # group by region and aggregate revenue and order count
-# by_region['aov'] = by_region['revenue'] / by_region['order_id'] # calculate average order value
-
-# print(by_region.sort_values('aov', ascending=False)) # print the aggregated dataframe
-
-# by_region = (df.groupby('region')['revenue'].sum().reset_index()
-#              .sort_values('revenue', ascending=False)) # group by region and sum revenue, then sort by revenue
-# print(by_region)
-
 # exercise 3: order size distribution ====================================
 plt.figure(figsize=(8, 5))
 plt.hist(df["revenue"], bins=20, color="#34d399", edgecolor="black", alpha=0.8)
@@ -53,14 +43,36 @@ plt.ylabel("Number of Orders")
 plt.savefig("charts/q3_order_distribution.png", dpi=150)
 print(f"Median order: ${df['revenue'].median():,.2f}")
 print(f"Mean order:   ${df['revenue'].mean():,.2f}")
+plt.close()
 # the distribution is skewed to the right, with a long tail of high-value orders. the median is lower than the mean, indicating that most orders are smaller than the average. for a business analyst, this suggests that while there are some high-value orders, the majority of orders are relatively small. this insight can inform marketing strategies, pricing models, and inventory management to better cater to the typical customer.
 
 # exercise 4: business question ====================================
 
-print()
+# plt.savefig("charts/q4_custom.png", dpi=150)
+# plt.close()
+# print()
 
 # exercise 5: seaborn version ====================================
-
-print()
+import seaborn as sns
+sns.set_theme(style="darkgrid")
+sns.histplot(df["revenue"], bins=20, kde=True)
+plt.savefig("charts/q3_seaborn_order_distribution.png", dpi=150)
+plt.close()
+# significantly less code required, easier to parse due to back-grid, possibly added info somehow? because the line is much higher than the bars, but maybe sns considers different information too
 
 # exercise 6: multiple aggregations ====================================
+
+
+
+
+
+
+# # 'count' counts non-blank values
+# by_region = df.groupby('region').agg({'revenue': 'sum', 'order_id': 'count'}).reset_index() # group by region and aggregate revenue and order count
+# by_region['aov'] = by_region['revenue'] / by_region['order_id'] # calculate average order value
+
+# print(by_region.sort_values('aov', ascending=False)) # print the aggregated dataframe
+
+# by_region = (df.groupby('region')['revenue'].sum().reset_index()
+#              .sort_values('revenue', ascending=False)) # group by region and sum revenue, then sort by revenue
+# print(by_region)
