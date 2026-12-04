@@ -47,15 +47,30 @@ plt.close()
 # the distribution is skewed to the right, with a long tail of high-value orders. the median is lower than the mean, indicating that most orders are smaller than the average. for a business analyst, this suggests that while there are some high-value orders, the majority of orders are relatively small. this insight can inform marketing strategies, pricing models, and inventory management to better cater to the typical customer.
 
 # exercise 4: business question ====================================
-by_region['aov'] = by_region['revenue'] / by_region['order_id']
-plt.pie(by_region['aov'], labels=by_region['aov'], autopct='%1.1f%%', startangle=90, colors=['#fbbf24', '#60a5fa', '#34d399', '#f87171'])
+df = df.drop_duplicates()
+df['revenue'] = df['revenue'].fillna(df['revenue'].mean())
+product_revenue = df.groupby('product_category')['revenue'].sum().reset_index()
+top_product = product_revenue.loc[product_revenue['revenue'].idxmax()]
+product_revenue = product_revenue.sort_values('revenue', ascending=False)
+plt.figure(figsize=(10,6))
+plt.bar(product_revenue['product_category'].head(10), product_revenue['revenue'].head(10))
+plt.xlabel('Product Type')
+plt.ylabel('Total Revenue ($)')
+plt.title('Top 10 Products by Revenue')
+plt.xticks(rotation=45)
+plt.tight_layout()
 plt.savefig("charts/q4_custom.png", dpi=150)
 plt.close()
+# business question: which product category produces the most revenue?
+# chose bar graph because it'd be easier to categorize revenue based on product type with a bar chart instead of a line chart or something else
 
 # exercise 5: seaborn version ====================================
 import seaborn as sns
 sns.set_theme(style="darkgrid")
 sns.histplot(df["revenue"], bins=20, kde=True)
+plt.title("Order Size Distribution")
+plt.xlabel("Revenue ($)")
+plt.ylabel("Number of Orders")
 plt.savefig("charts/q3_seaborn_order_distribution.png", dpi=150)
 plt.close()
 # significantly less code required, easier to parse due to back-grid, possibly added info somehow? because the line is much higher than the bars, but maybe sns considers different information too
