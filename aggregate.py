@@ -86,3 +86,10 @@ by_region = (df.groupby('region')['revenue'].sum().reset_index()
              .sort_values('revenue', ascending=False)) # group by region and sum revenue, then sort by revenue
 print(by_region)
 # the region with most orders would be the south, and the one with the highest average order value would be the north.
+
+# self-assessment questions ====================================
+# 1. if someone looked at my charts, they could probably state the key findings.
+# 2. q1: The South region drove $605,454.95 in revenue, which is 129% above the average (470758.9825?).
+# 2. q2: December / the 12th month drove $200,000 in revenue.
+# 2. q3: The majority of orders brought little to no revenue since the graph is left-skewed (?)
+# 3. aggregation feels unclear, but only because there's a single exercise on it. 
